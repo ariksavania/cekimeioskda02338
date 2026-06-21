@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cek Spesifikasi IMEI - Bot Online</title>
+  <meta name="description" content="Aplikasi web premium untuk memeriksa spesifikasi lengkap handphone berdasarkan nomor IMEI secara real-time.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Material Icons (Google Symbols) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background mesh decoration -->
+  <div class="mesh-glow mesh-glow-1"></div>
+  <div class="mesh-glow mesh-glow-2"></div>
+
+  <main class="container">
+    <!-- Header Banner -->
+    <header class="app-header glass-card">
+      <div class="logo-area animate-fade-in">
+        <h1 class="logo-title">
+          <span class="material-symbols-outlined logo-icon">terminal</span>
+          CEK<span>IMEI</span>
+        </h1>
+        <p class="logo-subtitle">🤖 Bot Cek Spesifikasi IMEI Handphone</p>
+      </div>
+      <div class="author-tag">
+        <span>👤 INDRALANA</span>
+      </div>
+    </header>
+
+    <!-- Main Card -->
+    <section class="main-card glass-card">
+      
+      <!-- IMEI Search Input -->
+      <div id="search-section" class="section-container animate-fade-in">
+        <div class="info-tip">
+          <span class="material-symbols-outlined tip-icon">lightbulb</span>
+          <p><strong>Tips:</strong> Ketik <strong>*#06#</strong> di HP untuk melihat 15 digit nomor IMEI Anda.</p>
+        </div>
+        
+        <form id="imei-form" class="imei-form-group">
+          <div class="input-container">
+            <span class="material-symbols-outlined input-icon">smartphone</span>
+            <input type="text" id="imei-input" placeholder="Masukkan 15 digit IMEI ponsel Anda" minlength="15" maxlength="15" required autocomplete="off">
+          </div>
+          <button type="submit" id="submit-btn" class="glowing-btn">
+            <span>Periksa IMEI</span>
+            <span class="material-symbols-outlined btn-icon">arrow_forward</span>
+          </button>
+        </form>
+        <p id="error-message" class="error-text hidden"></p>
+      </div>
+
+      <!-- Loading State -->
+      <div id="loading-section" class="loading-container hidden">
+        <div class="radar-loader">
+          <div class="ring"></div>
+          <div class="ring"></div>
+          <div class="ring"></div>
+          <span class="material-symbols-outlined loading-phone">phone_iphone</span>
+        </div>
+        <div class="loading-status">
+          <h3 id="target-imei-display">🎯 Target: -</h3>
+          <p class="pulse-text">⏳ Memeriksa spesifikasi di server...</p>
+        </div>
+      </div>
+
+      <!-- Result View State -->
+      <div id="result-section" class="result-container hidden animate-fade-in">
+        
+        <!-- Device Header Summary Card -->
+        <div class="device-summary-card">
+          <div class="device-image-wrapper">
+            <img id="device-photo" src="" alt="Device Photo" class="device-photo hidden">
+            <div id="device-fallback-icon" class="device-fallback">
+              <span class="material-symbols-outlined">devices</span>
+            </div>
+          </div>
+          <div class="device-title-info">
+            <h2 id="device-name">Nama Perangkat</h2>
+            <p id="device-imei-sub">IMEI: -</p>
+            <div id="device-status-badge" class="badge badge-success">PENGECEKAN SELESAI</div>
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <!-- Grid of categorized device specs -->
+        <div class="spec-tabs-container">
+          <div class="spec-header-nav">
+            <button class="tab-btn active" data-tab="all">Semua</button>
+            <button class="tab-btn" data-tab="basic">Info Dasar</button>
+            <button class="tab-btn" data-tab="display">Layar</button>
+            <button class="tab-btn" data-tab="hardware">Hardware</button>
+            <button class="tab-btn" data-tab="battery">Baterai & Kamera</button>
+          </div>
+
+          <div class="spec-tabs-content">
+            <div id="specs-grid" class="specs-grid">
+              <!-- Dynamically populated spec items -->
+            </div>
+          </div>
+        </div>
+
+        <div class="actions-footer">
+          <button id="check-another-btn" class="outline-btn">
+            <span class="material-symbols-outlined">refresh</span>
+            Cek IMEI Lain
+          </button>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>&copy; 2026 Dibuat oleh indralana</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
